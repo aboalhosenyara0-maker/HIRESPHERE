@@ -1,0 +1,7 @@
+UNFINISHED TEST SNAPSHOT, not the final release.
+Not installed, built or browser tested.
+No lockfile: npm install will create one.
+
+  npm install
+  npm run build
+  npm run dev

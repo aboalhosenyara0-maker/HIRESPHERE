@@ -1,0 +1,14 @@
+@import "tailwindcss";
+:root{--bg:#f5f6fb;--card:#fff;--ink:#14183a;--mute:#676d8f;--line:#e3e5f0;--accent:#6946e0;--blue:#3b7ddd}
+.dark{--bg:#0b0f26;--card:#141936;--ink:#eef0ff;--mute:#9aa0c3;--line:#272d52;--accent:#9b7dff;--blue:#6aa8ff;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,"IBM Plex Sans Arabic",system-ui,sans-serif;transition:background .25s,color .25s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.25rem}
+.btn{display:inline-flex;gap:.4rem;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;padding:.5rem .85rem;font-weight:600;font-size:.875rem;cursor:pointer}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.field{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:.5rem .75rem;min-width:0}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}} @media (prefers-reduced-motion:no-preference){.card{animation:rise .25s ease-out}}
+h1{letter-spacing:-.02em;text-wrap:balance}
+.btn{transition:transform .15s,border-color .15s,filter .15s}.btn:hover{border-color:var(--accent);filter:brightness(1.08)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.card{box-shadow:0 14px 30px -26px #10143a;min-width:0;overflow-wrap:anywhere}
+@media (max-width:640px){.field{font-size:16px;max-width:100%}header .field{order:9;flex-basis:100%}}

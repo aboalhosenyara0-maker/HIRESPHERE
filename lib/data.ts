@@ -1,0 +1,26 @@
+export type L = [en: string, ar: string];
+export const stages = ["applied","screening","shortlisted","interview","offer","hired","rejected"] as const;
+export type Stage = (typeof stages)[number];
+export const stageNames: Record<Stage, L> = {applied:["Applied","متقدم"],screening:["Screening","الفرز"],shortlisted:["Shortlisted","القائمة المختصرة"],interview:["Interview","مقابلة"],offer:["Offer","عرض وظيفي"],hired:["Hired","تم التوظيف"],rejected:["Rejected","مرفوض"]};
+export type Job = { id: number; title: L; dept: L; city: L; open: boolean; type?: string; description?: string };
+export const jobTypes: Record<string, L> = { full:["Full-time","دوام كامل"], part:["Part-time","دوام جزئي"], contract:["Contract","عقد"] };
+export type Member = { id: number; name: string; email: string; role: string };
+export const roles: Record<string, L> = { admin:["Admin","مسؤول"], recruiter:["Recruiter","مسؤول توظيف"], interviewer:["Interviewer","محاور"] };
+export const seedTeam: Member[] = ["Aisha Rahman","Mark Ellis","Sami Haddad","Nadia Khoury"].map((name,i)=>({ id:i+1, name, email:`${name.split(" ")[0].toLowerCase()}@example.com`, role:["admin","recruiter","interviewer","interviewer"][i] }));
+export type Interview = { id: number; candidateId: number; interviewer: string; at: string; kind: string; status: string; rating?: number; feedback?: string };
+export const kinds: Record<string, L> = { video:["Video","مرئية"], onsite:["On-site","حضورية"], phone:["Phone","هاتفية"] };
+export const statuses: Record<string, L> = { scheduled:["Scheduled","مجدولة"], completed:["Completed","مكتملة"], cancelled:["Cancelled","ملغاة"] };
+export const interviewers = ["Aisha Rahman","Mark Ellis","Sami Haddad","Nadia Khoury"];
+const day = (n: number) => { const d = new Date(); d.setDate(d.getDate()+n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+export const seedInterviews: Interview[] = [-6,-3,-1,1,2,4,7,11].map((n,i)=>({ id:i+1, candidateId:i+1, interviewer:interviewers[i%4], at:`${day(n)}T${10+(i%5)}:00`, kind:["video","onsite","phone"][i%3], status:n<0?"completed":"scheduled", ...(n<0?{rating:3+(i%3),feedback:"Clear communicator with relevant experience."}:{}) }));
+export type Candidate = { id: number; name: L; jobId: number; stage: Stage; email?: string; skills?: string; years?: number; education?: string; history?: { stage: Stage; at: number }[] };
+export const details = (c: Candidate) => ({ email: c.email ?? `candidate${c.id}@example.com`, years: c.years ?? 2 + (c.id % 9), skills: c.skills ?? ["React, TypeScript, APIs","Figma, Research, Prototyping","SQL, Reporting, Excel","Negotiation, CRM, Communication"][c.id % 4], education: c.education ?? ["BSc Computer Science","BA Design","BBA Management"][c.id % 3] });
+const eng: L=["Engineering","الهندسة"], des: L=["Design","التصميم"], biz: L=["Growth","النمو"], ops: L=["People & Ops","الموارد والعمليات"];
+const dxb: L=["Dubai","دبي"], auh: L=["Abu Dhabi","أبوظبي"], rem: L=["Remote","عن بُعد"];
+const rows: [string,string,L,L][] = [["Senior Frontend Engineer","مهندس واجهات أول",eng,dxb],["Backend Engineer","مهندس خلفية",eng,rem],["DevOps Engineer","مهندس DevOps",eng,auh],["Data Analyst","محلل بيانات",eng,dxb],["Product Designer","مصمم منتجات",des,dxb],["UX Researcher","باحث تجربة المستخدم",des,rem],["Brand Designer","مصمم هوية",des,auh],["Marketing Lead","قائد التسويق",biz,dxb],["Account Executive","مدير حسابات",biz,auh],["Customer Success Manager","مدير نجاح العملاء",biz,rem],["Talent Partner","شريك استقطاب المواهب",ops,dxb],["Finance Associate","أخصائي مالي",ops,auh]];
+export const seedJobs: Job[] = rows.map(([en,ar,dept,city],i)=>({id:i+1,title:[en,ar],dept,city,open:i%5!==4}));
+const names = "Lina Haddad:لينا حداد,Omar Nasser:عمر ناصر,Priya Menon:بريا مينون,Yousef Karim:يوسف كريم,Sara Ali:سارة علي,Daniel Reyes:دانيال رييس,Mariam Saleh:مريم صالح,Arjun Rao:أرجون راو,Noor Fahad:نور فهد,Elena Petrova:إيلينا بتروفا,Khalid Amin:خالد أمين,Hana Suzuki:هانا سوزوكي,Rami Zein:رامي زين,Amara Okafor:أمارا أوكافور,Faisal Omar:فيصل عمر,Julia Weber:جوليا ويبر,Tariq Mansour:طارق منصور,Dana Issa:دانة عيسى,Lucas Silva:لوكاس سيلفا,Reem Sultan:ريم سلطان";
+export const seedCandidates: Candidate[] = names.split(",").map((n,i)=>({id:i+1,name:n.split(":") as L,jobId:(i%12)+1,stage:stages[[0,1,2,3,4,5,6,0,1,3][i%10]]}));
+
+const arabic: Record<string,string> = { "React, TypeScript, APIs":"React وTypeScript وواجهات البرمجة", "Figma, Research, Prototyping":"Figma والبحث والنماذج الأولية", "SQL, Reporting, Excel":"SQL والتقارير وExcel", "Negotiation, CRM, Communication":"التفاوض وإدارة العملاء والتواصل", "BSc Computer Science":"بكالوريوس علوم الحاسب", "BA Design":"بكالوريوس التصميم", "BBA Management":"بكالوريوس إدارة الأعمال", "Clear communicator with relevant experience.":"تواصل واضح وخبرة مناسبة.", "Aisha Rahman":"عائشة رحمن", "Mark Ellis":"مارك إليس", "Sami Haddad":"سامي حداد", "Nadia Khoury":"نادية خوري", "Talent Lead":"قائد استقطاب المواهب", "HireSphere Demo Co.":"شركة HireSphere التجريبية", "Not provided":"غير متوفر" };
+export const toArabic = (s: string) => arabic[s] ?? s;
